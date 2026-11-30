@@ -156,21 +156,31 @@ Let $Field$ be a field. It's possible that some things in here require $Field = 
 
 == Complex numbers
 
-#see[#link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/math257/CompleteLectureNotes--Filled.pdf#Outline0.48")[MATH 257 [Modul3 48]]]
+#see[#link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/math257/CompleteLectureNotes--Filled.pdf#Outline0.48")[MATH 257 [Module 48]]]
+
+#definition(title: [Imaginary unit])[
+	The #defname[imaginary unit] $i$ is a number (not in the reals) defined by
+	$ i^2 = -1. $
+]
 
 #definition(title: [Complex number])[
 	A number which can be defined by a pair of real numbers $a, b$ where the value of the number is equal to $a + b i$.
+
+	$ Complex := {a + b i : a, b in Reals}. $
+
+	- #defname[Real part]: $Re(a + b i) := a$.
+	- #defname[Imaginary part]: $Im(a + b i) := b$.
+	- #defname[Complex conjugate]: $conj(a + b i) = a - b i$.
+	- #defname[Absolute value]: $abs(a + b i) = sqrt(a^2 + b^2)$.
 ]
 
-#theorem(title: [Useful things about complex numbers])[
+#theorem(title: [Useful properties])[
 	Let $z = a + b i$ and $w = c + d i$ be complex numbers. Then:
-	- $z + w = (a + c) + (b + d) i$
-	- $z w = (a c - b d) + (b c + a d) i$
-]
-
-#definition(title: [Complex conjugate])[
-	The complex conjugate of the complex number $a + b i$ is
-	$ overline(a + b i) = a - b i $
+	- $z + w = (a + c) + (b + d) i$.
+	- $z w = (a c - b d) + (b c + a d) i$.
+	- $z conj(z) = conj(z) z = abs(z)$.
+	- $abs(z) = abs(conj(z))$.
+	- $conj(conj(z)) = z$.
 ]
 
 = Vector spaces
