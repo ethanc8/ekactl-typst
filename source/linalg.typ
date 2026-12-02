@@ -112,6 +112,8 @@
 #let inprod(a, b) = $chevron.l #a, #b chevron.r$
 #let adj = math.dagger
 
+#let cov = math.op("cov")
+
 #show link: set text(blue)
 
 Let $Field$ be a field. It's possible that some things in here require $Field = Reals$ or $Field = Complex$; if it does and it's not marked it should be considered a bug.
@@ -2471,6 +2473,7 @@ _Image from #link("https://pdodds.w3.uvm.edu/teaching/courses/2008-08UVM-124/con
 	An operator $T in linmaps(V)$ is #defname[unitary] iff it satisfies the equivalent conditions:
 	- $inprod(T u, T v) = inprod(u, v)$.
 	- $T^adj T = T T^adj = I$.
+	- $T$ is an invertible isometry.
 ]
 
 #theorem(title: [Orthogonal matrix])[
@@ -2498,11 +2501,7 @@ _Image from #link("https://pdodds.w3.uvm.edu/teaching/courses/2008-08UVM-124/con
 ]
 
 #theorem[
-	If $T in linmaps(V)$ is unitary, then $T$ is an isometry.
-]
-
-#theorem[
-	Let $T in linmaps(V)$ be a unitary operator. Then, every eigenvaluue of $T$ has unit norm, and eigenvectors of $T$ corresponding to distinct eigenvalues are orthogonal.
+	Let $T in linmaps(V)$ be a unitary operator. Then, every eigenvalue of $T$ has unit norm, and eigenvectors of $T$ corresponding to distinct eigenvalues are orthogonal.
 ]
 
 == Spectral theorem
@@ -2827,6 +2826,52 @@ _Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349"
 
 #theorem[
 	Let $A$ be an $m times n$ matrix and $b in Reals^m$. Then $A^+ b$ is the least-squares solution of $A x = b$.
+]
+
+== Principal component analysis
+
+#see[#link("https://mml-book.github.io/book/mml-book.pdf#section.10")[MML [10]]]
+
+#definition(title: [Column average, covariance])[
+	Suppose we make $m$ measurements of $n$ variables. We store each measurement as a row $a_k$ of $m times n$ matrix $X = [a_1 dots.c a_m]^transpose$.
+
+	The #defname[column average] $mu(X)$ of $X$ is
+	$ mu(X) := (1/m)(a_1 + dots.c + a_m). $
+
+	$X$ is #defname[centered] iff $mu(X) = 0$.
+
+	If $X$ is centered, the #defname[covariance matrix] of $X$ is the self-adjoint matrix
+	$ cov(X) := 1/(m - 1) X^adj X. $
+
+	If $X$ is not centered, we should use instead
+	$ [a_1 - mu(X) dots.c a_m - mu(X)]^transpose. $
+]
+
+#procedure(title: [Principal component analysis])[
+	Suppose we have $m$ measurements of $n$ variables stored in centered $m times n$ matrix $X$.
+
+	+ Compute $cov(X)$.
+	+ Since $cov(X)$ is self-adjoint, we can find an orthonormal eigenbasis $v_1, dots, v_n$ of $cov(X)$ with eigenvalues $lambda_1 >= dots.c >= lambda_n >= 0$.
+	+ Write $cov(X)$ as a sum of rank-1 matrices:
+	  $ cov(X) = lambda_1 v_1 v_1^adj + dots.c + lambda_n v_n v_n^adj. $
+		Each $v_i$ is called a #defname[principal component]. Larger $lambda_i$ implies more of the variance is explained by $v_i$.
+	+ Choose some $k < n$ to make the rank-$k$ approximation of the covariance matrix:
+		$ cov(X) approx lambda_1 v_1 v_1^adj + dots.c + lambda_k v_k v_k^adj. $
+		The fraction of variance retained is
+		$ (lambda_1 + dots.c + lambda_k)/(lambda_1 + dots.c + lambda_n). $
+	+ Project the data: Build the matrix $V_k := [v_1 dots.c v_k]$ and compute
+		$ X V_k. $
+		$X V_k$ is an $m times k$ matrix, with each data point expressed as a $k$-dimensional point in terms of the top $k$ principal components.
+]
+
+#procedure(title: [PCA via SVD])[
+	Suppose we have $m$ measurements of $n$ variables stored in centered $m times n$ matrix $X$.
+
+	+ Compute the SVD of $X$: $X = U Sigma V^adj$.
+	+ The columns of $V$ are the orthonormal eigenbasis $v_1, dots, v_n$ of $cov(X)$.
+	+ The eigenvalues are given by:
+		$ lambda_i = (sigma_i^2)/(m - 1). $
+	+ Continue with PCA as above.
 ]
 
 // MARK: - Graphs
