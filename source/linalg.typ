@@ -180,9 +180,15 @@ Let $Field$ be a field. It's possible that some things in here require $Field = 
 	Let $z = a + b i$ and $w = c + d i$ be complex numbers. Then:
 	- $z + w = (a + c) + (b + d) i$.
 	- $z w = (a c - b d) + (b c + a d) i$.
-	- $z conj(z) = conj(z) z = abs(z)$.
+	- $z conj(z) = conj(z) z = abs(z)^2$.
 	- $abs(z) = abs(conj(z))$.
 	- $conj(conj(z)) = z$.
+]
+
+#definition(title: [Division of complex numbers])[
+	Let $z = a + b i$ and $w = c + d i$ be complex numbers. Then:
+
+	$ z/w = (a + b i)/(c + d i) := (z conj(w))/(w conj(w)) = (z conj(w))/(abs(w)^2) = ((a c + b d) + (b c - a d)i)/(c^2 + d^2) $
 ]
 
 = Vector spaces
