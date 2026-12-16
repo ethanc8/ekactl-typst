@@ -263,7 +263,7 @@ Let $Field$ be a field. It's possible that some things in here require $Field = 
 ]
 
 #definition(title: [Independence])[
-	If a vector can be made out of other vectors, then the vector is independent
+	If a vector cannot be made out of other vectors, then the vector is linearly independent of the others.
 ]
 
 == Intersections and unions of subspaces
@@ -953,6 +953,20 @@ For the following definitions, let $B := ( v_1, dots, v_n )$ be an ordered basis
 	If $A$ is $m times n$ with more equations than variables ($m > n$), then there exists $Y in Field^m$ such that $A X = Y$ is inconsistent.
 ]
 
+== More on linear systems
+
+#theorem(title: [Number of solutions])[
+	A linear system has either no solution, exactly one solution, or infinitely many solutions.
+]
+
+#theorem(title: [Consistency from RREF])[
+	Let $[R | Z] = RREF([A | Y])$. The system $A X = Y$ is inconsistent iff $[R | Z]$ has a row $[0 quad dots.c quad 0 | c]$ with $c != 0$ (iff the last column is a pivot column). If it is consistent, the solution is unique iff every column of $A$ is a pivot column; otherwise there are infinitely many solutions.
+]
+
+#theorem(title: [General solution])[
+	If $X_p$ is a particular solution of $A X = Y$, then the solution set is $X_p + Nul A = {X_p + X_h : A X_h = 0}$.
+]
+
 == Matrix multiplication <sec:matsys:matmul>
 
 #see[#link("https://linear.axler.net/LADR4e.pdf#page=83")[Axler [3C]], #link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/math257/CompleteLectureNotes--Filled.pdf#Outline0.7")[MATH 257 [Module 7, 8]]]
@@ -980,25 +994,15 @@ For the following definitions, let $B := ( v_1, dots, v_n )$ be an ordered basis
 	$ A B := mat(A B_(* 1), A B_(* 2), dots.h, A B_(* p)) $
 ] <def:matrix-mult>
 
-#theorem[
-	Let $A$ be an $m times n$ matrix and $B$ be an $n times p$ matrix. Then for every $x in Field^p$
-	$ A(B x) = (A B) x. $
-]
-
-#lemma[
-	Composing two linear maps $T_1$ and $T_2$ is equivalent to multiplying the matrices of the two linear maps:
-	$ [T_1 compose T_2] = [T_1][T_2] $
-]
-
 *Note.* Other ways to compute $A B$.
 
 #procedure(title: [Row-Column Rule])[
 	Let $A$ be $m times n$ and $B$ be $n times p$. Then, $A B$ is formed by dot-producting the rows of the first ($A$) with the columns of the second ($B$):
 	$ A B = mat(
 		A_(1 *) B_(* 1), dots.h, A_(1 *) B_(* p);
-		A_(2 *) B_(* p), dots.h, A_(2 *) B_(* p);
+		A_(2 *) B_(* 1), dots.h, A_(2 *) B_(* p);
 		dots.v, dots.down, dots.v;
-		A_(m *) B_(* p), dots.h, A_(m *) B_(* p);
+		A_(m *) B_(* 1), dots.h, A_(m *) B_(* p);
 	) \
 	(A B)_(i j) = A_(i *) B_(* j).
 	$
@@ -1010,6 +1014,29 @@ For the following definitions, let $B := ( v_1, dots, v_n )$ be an ordered basis
 	$ A = mat(C_1, dots.c, C_n), quad "and" quad B = mat(R_1; dots.v; R_n). $
 	Then
 	$ A B = C_1 R_1 + dots.c + C_n R_n $
+]
+
+#theorem(title: [Rows and columns of a product])[
+	$(A B)_(* j) = A B_(* j)$ and $(A B)_(i *) = A_(i *) B$. That is, the columns of $A B$ are $A$ times the columns of $B$, and the rows of $A B$ are the rows of $A$ times $B$.
+]
+
+#theorem[
+	Let $A$ be an $m times n$ matrix and $B$ be an $n times p$ matrix. Then for every $x in Field^p$
+	$ A(B x) = (A B) x. $
+]
+
+#lemma[
+	Composing two linear maps $T_1$ and $T_2$ is equivalent to multiplying the matrices of the two linear maps:
+	$ [T_1 compose T_2] = [T_1][T_2] $
+]
+
+#remark(title: [Matrix multiplication is not commutative])[
+	In general $A B != B A$, even for square matrices. Consequently:
+	- $(A + B)^2 = A^2 + A B + B A + B^2$, which equals $A^2 + 2 A B + B^2$ only if $A B = B A$.
+	- $(A B)^k != A^k B^k$ in general.
+	- $A B = 0$ does not imply $A = 0$ or $B = 0$.
+	- $A B = A C$ does not imply $B = C$ unless $A$ is invertible (multiply on the *left* by $A^(-1)$).
+	Example: $A = mat(1, 1; 0, 1)$, $B = mat(1, 0; 1, 1)$ give $A B = mat(2, 1; 1, 1) != mat(1, 1; 1, 2) = B A$.
 ]
 
 #definition[
@@ -1129,6 +1156,14 @@ If $A$ is an $n times n$ matrix, and is the matrix of the linear map $T_A$, the 
 	Row-reduce the augmented matrix $[A | I]$. If $A$ is row-equivalent to $I$, then $RREF([A | I]) = [I | A^(-1)]$. Otherwise, $A$ doesn't have an inverse.
 ]
 
+#theorem[
+	$A B$ is invertible iff both $A$ and $B$ are invertible. So if $B$ is singular, then $B A$ is singular even when $A$ is invertible.
+]
+
+#remark(title: [Powers of an elementary replacement matrix])[
+	If $E = I + c hat(e)_i hat(e)_j^transpose$ with $i != j$ (the operation $R_i mapsto R_i + c R_j$), then $E^k = I + k c hat(e)_i hat(e)_j^transpose$ and $E^(-k) = I - k c hat(e)_i hat(e)_j^transpose$.
+]
+
 *Note* -- The following is not in any of the sources; it comes from the solutions to MATH 257 HW3.
 
 #lemma(title: [Inverse elementary row operations])[
@@ -1160,7 +1195,7 @@ Let $A$ be an $m times n$ matrix with $n > m$. We wish to find $B$ s.t. $A B = I
 
 #theorem(title: [Finding left/right-inverse])[
 	Notice that $A A^transpose$ is square, and that
-	$ A (A^transpose (A A^transpose)^(-1)) = (A A^transpose) (A A^transpose)^(-1) = -1. $
+	$ A (A^transpose (A A^transpose)^(-1)) = (A A^transpose) (A A^transpose)^(-1) = I. $
 
 	Thus, a right-inverse of $A$ is
 	$ A^(-1)_"right" := A^transpose (A A^transpose)^(-1). $
@@ -1346,6 +1381,13 @@ Given a matrix $A in Field^(m,n)$, define $T_A := x mapsto A x$. Then $T_A : Fie
 	$ Nul(A^transpose) &= Col(A)^perp \
 	Row(A) = Col(A^transpose) &= Nul(A)^perp $
 ] <lem:nullspace-orthogonal>
+
+#theorem(title: [Null and column spaces of a product])[
+	Let $A$ be $m times n$ and $B$ be $n times l$. Then
+	- $Nul B subset.eq Nul(A B)$ (if $B x = 0$ then $A B x = 0$), but in general $Nul(A B) subset.eq.not Nul A$.
+	- $Col(A B) subset.eq Col A$.
+	- $rank(A B) <= min(rank A, rank B)$.
+]
 
 == Change of basis
 
@@ -2086,12 +2128,12 @@ For any discussion of inner product spaces, let $Field$ be $Reals$ or $Complex$.
 #definition(title: [Inner product on a real vector space])[
 	Let $V$ be a real vector space. Then an inner product on $V$ is a positive definite symmetric bilinear form on $V$.
 
-	The inner product of $v, w in V$ is denoted $(v, w)$.
+	The inner product of $v, w in V$ is denoted $inprod(v, w)$.
 ]
 
 #definition(title: [Norm])[
 	If $u, v mapsto (u, v)$ is an inner product, then the #defname[norm] of a vector $v$ is defined as
-	$ norm(v) := (v, v). $
+	$ norm(v) := sqrt(inprod(v, v)). $
 ]
 
 #definition(title: [Dot product on $Reals^n$])[
@@ -2142,7 +2184,7 @@ For any discussion of inner product spaces, let $Field$ be $Reals$ or $Complex$.
 
 #theorem[
 	For all $u, v in V$,
-	- *Cauchy-Schwarz inequality*: $abs((u, v)) <= norm(u) norm(v)$
+	- *Cauchy-Schwarz inequality*: $abs(inprod(u, v)) <= norm(u) norm(v)$
 	- *Triangle Inequality*: $norm(u + v) <= norm(u) + norm(v)$
 	- *Reverse Triangle Inequality*: $abs(|u| - |v|) <= norm(u - v)$
 	- *Parallelogram Law*: $norm(u + v)^2 + norm(u - v)^2 = 2(norm(u)^2 + norm(v)^2)$
@@ -2151,7 +2193,7 @@ For any discussion of inner product spaces, let $Field$ be $Reals$ or $Complex$.
 Let $V$ be an inner product space.
 
 #definition(title: [Orthogonality])[
-	Two vectors $u, v in V$ are orthogonal iff $(u, v) = 0$.
+	Two vectors $u, v in V$ are orthogonal iff $inprod(u, v) = 0$.
 ]
 
 #lemma[
@@ -2166,10 +2208,10 @@ Let $V$ be an inner product space.
 #theorem(title: [Orthogonal decomposition])[
 	Let $u, v in V$. Then $u$ can be uniquely decomposed as
 	$ u = u_parallel + u_perp $
-	where $u_parallel parallel v$ (i.e. $u_parallel = c v$ for some $c in Field$) and $u_perp perp v$ (i.e. $(u_perp, v) = 0$).
+	where $u_parallel parallel v$ (i.e. $u_parallel = c v$ for some $c in Field$) and $u_perp perp v$ (i.e. $inprod(u_perp, v) = 0$).
 
 	We can construct them as:
-	$ u_parallel := ((u, v))/norm(v)^2 v quad u_perp := u - u_parallel $
+	$ u_parallel := (inprod(u, v))/norm(v)^2 v quad u_perp := u - u_parallel $
 ]
 
 #definition(title: [Unit vector])[
@@ -2320,13 +2362,32 @@ _Image from #link("https://pdodds.w3.uvm.edu/teaching/courses/2008-08UVM-124/con
 	$ R hat(x) = Q^transpose y. $
 ]
 
-== Gram-Schmidt and $Q R$-decomposition
-
-#see[#link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/math257/CompleteLectureNotes--Filled.pdf#Outline0.42")[MATH 257 [Module 42]], Axler [#link("https://linear.axler.net/LADR4e.pdf#section.6.2")[6B], #link("https://linear.axler.net/LADR4e.pdf")[7D.3]]]
+== Orthogonal bases
 
 #theorem[
 	Every subspace of $Reals^n$ has an orthonormal basis.
 ]
+
+#theorem[
+	A set of $n$ nonzero pairwise orthogonal vectors in $Reals^n$ forms a basis of $Reals^n$.
+]
+
+#theorem[
+	If $(w_1, dots, w_n)$ is an orthogonal basis and 
+	$ v = c_1 w_1 + dots.c + c_n w_n, $
+	then
+	$ c_i = (v dot w_i)/(w_i dot w_i). $
+	
+	If the basis is orthonormal, $[v]_B = Q^transpose v$ where $Q = [w_1 dots.c w_n]$.
+]
+
+#procedure(title: [Extending a vector to an orthogonal basis])[
+	Given $v_1$, pick a nonzero $v_2$ with $v_1 dot v_2 = 0$. Then take $v_k in Nul([v_1 dots.c v_(k-1)]^transpose)$ for each later $k$ (in $Reals^3$, $v_3 = v_1 times v_2$ works). Check every pairwise dot product at the end.
+]
+
+== Gram-Schmidt and $Q R$-decomposition
+
+#see[#link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/math257/CompleteLectureNotes--Filled.pdf#Outline0.42")[MATH 257 [Module 42]], Axler [#link("https://linear.axler.net/LADR4e.pdf#section.6.2")[6B], #link("https://linear.axler.net/LADR4e.pdf")[7D.3]]]
 
 #procedure(title: [Gram-Schmidt orthonormalization])[
 	Given a basis $vn(a)_1, ..., vn(a)_n$, produce an orthogonal basis $vn(b)_1, ..., vn(b)_n$ and an orthonormal basis $vn(q)_1, ..., vn(q)_n$ by:
@@ -2334,7 +2395,7 @@ _Image from #link("https://pdodds.w3.uvm.edu/teaching/courses/2008-08UVM-124/con
 	b_2 :&= a_2 - proj_(b_1) (a_2) \
 	&= a_2 - (a_2 dot q_1)q_1 & q_2 :&= b_2/norm(b_2) \
 	b_3 :&= a_3 - proj_(span(b_1, b_2))(a_3) \
-	&= a_3 - (a_3 dot q_1)q_1 + (a_3 dot q_2) q_2 &quad q_3 :&= b_3/norm(b_3) \
+	&= a_3 - (a_3 dot q_1)q_1 - (a_3 dot q_2) q_2 &quad q_3 :&= b_3/norm(b_3) \
 	&dots.v & &dots.v $
 ]
 
