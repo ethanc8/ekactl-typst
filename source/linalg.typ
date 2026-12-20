@@ -1389,6 +1389,14 @@ Given a matrix $A in Field^(m,n)$, define $T_A := x mapsto A x$. Then $T_A : Fie
 	- $rank(A B) <= min(rank A, rank B)$.
 ]
 
+*Dimensions of the fundamental matrix spaces:*
+
+#image("/assets/image-9.png")
+
+#image("/assets/image-10.png")
+
+_Images from #link("https://raw.githubusercontent.com/kenjihiranabe/The-Art-of-Linear-Algebra/main/The-Art-of-Linear-Algebra.pdf")[The Art of Linear Algebra]._
+
 == Change of basis
 
 #definition(title: [Change of basis matrix])[
@@ -1859,6 +1867,13 @@ Given a matrix $A in Field^(m,n)$, define $T_A := x mapsto A x$. Then $T_A : Fie
 	The columns of $A$ are linearly dependent iff $det A = 0$.
 ]
 
+#theorem(title: [Scalar multiples and skew-symmetric matrices])[
+	If $A$ is $n times n$, then $det(c A) = c^n det A$, since each of the $n$ rows is scaled by $c$.
+
+	If $A^transpose = -A$ and $n$ is odd, then $det A = 0$, because
+	$ det A = det(A^transpose) = det(-A) = (-1)^n det A = -det A. $
+]
+
 == Vandermonde determinant
 
 #see[#link("https://en.wikipedia.org/wiki/Vandermonde_matrix")[Wikipedia], #link("https://linear.axler.net/LADR4e.pdf#section.9.3")[Axler [9C]]]
@@ -1993,6 +2008,12 @@ Given a matrix $A in Field^(m,n)$, define $T_A := x mapsto A x$. Then $T_A : Fie
 	and the solution set is the eigenspace. Pick any vector in the eigenspace to be your eigenvector.
 ]
 
+#theorem(title: [Eigenvalues, trace and determinant])[
+	Let $A$ be $n times n$ with eigenvalues $lambda_1, dots, lambda_n$ listed with algebraic multiplicity (counting complex roots). Then
+	$ tr(A) = lambda_1 + dots.c + lambda_n, quad det A = lambda_1 dots.c lambda_n. $
+	If $A$ is invertible, $A^(-1)$ has eigenvalues $1 slash lambda_i$. $A^k$ has eigenvalues $lambda_i^k$.
+]
+
 == Diagonalizable operators
 
 #see[#link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/math257/CompleteLectureNotes--Filled.pdf#Outline0.34")[MATH 257 [Module 34]], #link("https://raw.githubusercontent.com/ethanc8/ekactl-references/trunk/linalg/trimm/unit-6/6.2%20Diagonalizable%20Operators.pdf")[Trimm [6.2]], #link("https://linear.axler.net/LADR4e.pdf#section.5.4")[Axler [5D]], #link("https://www.axler.net/DwD.pdf")[Axler-DwD]]
@@ -2018,16 +2039,16 @@ Given a matrix $A in Field^(m,n)$, define $T_A := x mapsto A x$. Then $T_A : Fie
 	$ dim(Nul(A - lambda I)). $
 ]
 
-// #lemma[
-//   For all eigenvalues $lambda_k$, its geometric multiplicity is less than or equal to its algebraic multiplicity.
-// ]
-//
-// #lemma[
-//   Suppose $T in linmaps(V)$ and $lambda_1, dots, lambda_n$ are distinct eigenvalues of $T$. Then
-//   $ E_(lambda_1) plus.o dots.c plus.o E_(lambda_m) $
-//   (the sum of the eigenspaces is a direct sum). Furthermore, if $V$ is finite-dimensional, then
-//   $ dim E_(lambda_1) + dots.c + dim E_(lambda_m) <= dim V $
-// ]
+#lemma[
+  For all eigenvalues $lambda_k$, its geometric multiplicity is less than or equal to its algebraic multiplicity.
+]
+
+#lemma[
+  Suppose $T in linmaps(V)$ and $lambda_1, dots, lambda_n$ are distinct eigenvalues of $T$. Then
+  $ E_(lambda_1) plus.o dots.c plus.o E_(lambda_m) $
+  (the sum of the eigenspaces is a direct sum). Furthermore, if $V$ is finite-dimensional, then
+  $ dim E_(lambda_1) + dots.c + dim E_(lambda_m) <= dim V $
+]
 
 #theorem(title: [Conditions equivalent to diagonalizability])[
 	Let $V$ be a finite-dimensional vector space, $T in linmaps(V)$, and $lambda_1, dots, lambda_n$ be the distinct eigenvalues of $T$. Then the following are equivalent:
@@ -2292,6 +2313,16 @@ Let $V$ be an inner product space.
 	$ P_(Col(A)) = A(A^T A)^(-1) A^T.  $
 ]
 
+#lemma(title: [Powers of a rank-one matrix])[
+	For $w in Reals^n$,
+	$ (w w^transpose)^2 = w (w^transpose w) w^transpose = norm(w)^2 w w^transpose, $
+	so $(w w^transpose)^k = norm(w)^(2(k-1)) w w^transpose$. If $norm(w) = 1$, then $w w^transpose = P_w$ and $P_w^k = P_w$.
+]
+
+#lemma[
+	Every orthogonal projection matrix satisfies $P^2 = P$ and $P^transpose = P$. If $Q$ has orthonormal columns, then $P_(Col(Q)) = Q Q^transpose$.
+]
+
 #lemma[
 	- If $proj_W v = v$, then $v in W$.
 	- If $proj_W v = 0$, then $v in W^perp$.
@@ -2400,7 +2431,7 @@ _Image from #link("https://pdodds.w3.uvm.edu/teaching/courses/2008-08UVM-124/con
 ]
 
 #theorem(title: [$Q R$-decomposition])[
-	Let $A$ be an $m times n$ matrix of rank $n$. Then, there exists an $m times n$ matrix $Q$ with orthonormal columns (i.e. a unitary matrix) and an upper triangular $n times n$ invertible matrix $R$ s.t. $A = Q R$.
+	Let $A$ be an $m times n$ matrix of rank $n$. Then, there exists an $m times n$ matrix $Q$ with orthonormal columns (if square, a unitary matrix) and an upper triangular $n times n$ invertible matrix $R$ s.t. $A = Q R$.
 
 	$Q$ can be obtained by applying Gram-Schmidt to the columns of $A$.
 
@@ -2631,6 +2662,20 @@ _Image from #link("https://raw.githubusercontent.com/kenjihiranabe/The-Art-of-Li
 _Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349")["The Art of Linear Algebra"]._
 ]
 
+#theorem(title: [Multiplicities of a symmetric matrix])[
+	Let $A$ be a real symmetric $n times n$ matrix. Every eigenvalue has geometric multiplicity equal to its algebraic multiplicity, since $A$ is diagonalizable. So the dimensions of the eigenspaces add up to $n$. Eigenspaces for different eigenvalues are orthogonal.
+]
+
+#procedure(title: [Finding the last eigenspace of a symmetric matrix])[
+	Suppose $A$ is symmetric with distinct eigenvalues $lambda_1, dots, lambda_k$, and you know bases of $E_(lambda_1), dots, E_(lambda_(k-1))$. Then
+	$ E_(lambda_k) = (E_(lambda_1) + dots.c + E_(lambda_(k-1)))^perp = Nul(M), $
+	where $M$ has the known basis vectors as its *rows*. Normalize (applying Gram-Schmidt within an eigenspace if it has dimension $> 1$) to get an orthonormal basis.
+]
+
+#remark(title: [Principal axes])[
+	For symmetric $A = Q Lambda Q^transpose$, the columns of $Q$ are the *principal axes* of $A$. In the coordinates $y = Q^transpose x$, $A$ just scales each axis by $lambda_i$, so it stretches along perpendicular directions and cannot rotate or shear. For positive definite $A$, the ellipse $x^transpose A x = 1$ has its axes along the $q_i$, with semi-axis lengths $1 slash sqrt(lambda_i)$.
+]
+
 == Positive semidefinite operators
 
 #see[#link("https://linear.axler.net/LADR4e.pdf#section.7.3")[Axler [7C]]]
@@ -2794,7 +2839,7 @@ _Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349"
 		- The left-singular vectors of $A$ are eigenvectors of $A A^adj$
 		- The right-singular vectors of $A$ are eigenvectors of $A^adj A$
 		- The nonzero singular values of $A$ are the square roots of the nonzero eigenvalues of both $A A^adj$ and $A^adj A$
-	- By spectral theorem, for a self-adjoint matrix the eigendecomposition is equal to the SVD
+	- By spectral theorem, for a self-adjoint matrix, if all the eigenvalues are positive, the eigendecomposition is equal to the SVD
 ]
 
 #theorem[
@@ -2868,7 +2913,7 @@ _Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349"
 
 #definition(title: [Moore-Penrose pseudoinverse])[
 	The #defname[pseudoinverse] of $m times n$ matrix $A$ of rank $r$, denoted $A^+$, is the unique $n times m$ matrix satisfying the four Moore-Penrose conditions:
-	- $A A^+ A = A$ -- $A A^+$ is the orthogonal projection onto $Col(A)$.
+	- $A A^+ A = A$ : $A A^+$ is the orthogonal projection onto $Col(A)$.
 	- $A^+ A A^+ = A^+$
 	- $A A^+$ is self-adjoint
 	- $A^+ A$ is self-adjoint
@@ -2891,9 +2936,20 @@ _Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349"
 	Let $v_r in Col(A^adj)$ and $v_n in Nul(A)$. Then $A^+ A (v_r + v_n) = v_r$.
 ]
 
-#theorem[
-	Let $A$ be an $m times n$ matrix and $b in Reals^m$. Then $A^+ b$ is the least-squares solution of $A x = b$.
+#theorem(title: [Pseudoinverse and the four fundamental subspaces])[
+	Let $A = U Sigma V^transpose$ have rank $r$. Then:
+	- $A A^+$ is the orthogonal projection onto $Col(A)$, and $A^+ A$ is the orthogonal projection onto $Col(A^transpose)$.
+	- $A^+ w = 0$ for $w in Nul(A^transpose)$.
+	- $A^+ u_i = (1 slash sigma_i) v_i$ for $i <= r$, and $A^+ u_i = 0$ for $i > r$. So $A^+$ maps $Col(A)$ onto $Col(A^transpose)$ and kills $Nul(A^transpose)$.
 ]
+
+#theorem[
+	$A^+ b$ is the least squares solution of $A x = b$ *of minimum norm* (it lies in $Col(A^transpose)$). If the columns of $A$ are independent, it is the unique least squares solution.
+]
+
+#image("/assets/image-11.png")
+
+_Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349")["The Art of Linear Algebra"]._
 
 == Principal component analysis
 
@@ -3139,6 +3195,13 @@ _Image from Strang's paper #link("https://doi.org/10.1080/10511970.2024.2321349"
 
 #remark[
 	This is why Markov chains are useful for modeling long-run behavior: for a sufficiently "connected" system, the initial distribution is forgotten and the chain settles to $vn(x)^*$.
+]
+
+#procedure(title: [Finding a steady state])[
+	+ Row-reduce $M - I$ and solve $(M - I) x = 0$.
+	+ Take a nonzero solution $x$ and scale it so the entries sum to 1: $x^* = x slash (x_1 + dots.c + x_n)$.
+
+	For a positive Markov matrix the solution space is one-dimensional, so $x^*$ is unique.
 ]
 
 == Irreducibility
