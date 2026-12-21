@@ -849,7 +849,7 @@ In this section, as in the previous section, we will adopt the convention that $
 
 // = First-order logic
 
-// #see[#link("https://web.archive.org/web/20260206022606if_/https://cedre.tech/teaching/2024_spring/lecture-notes.pdf#page=34")[Cedre DM2], #link("https://cedre.tech/teaching/2026/spring/cs_173/resources/notes/cl00.pdf")[Cedre CL00], #link("https://cedre.tech/teaching/2026/spring/cs_173/resources/notes/cl01.pdf")[Cedre CL01]]
+// #see[#link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#page=34")[Cedre DM2], #link("https://cedre.tech/teaching/2026/spring/cs_173/resources/notes/cl00.pdf")[Cedre CL00], #link("https://cedre.tech/teaching/2026/spring/cs_173/resources/notes/cl01.pdf")[Cedre CL01]]
 
 // == Objects
 
@@ -982,13 +982,13 @@ In this section, as in the previous section, we will adopt the convention that $
 
 = Number theory
 
-#see[#link("https://mfleck.cs.illinois.edu/building-blocks/version-1.4/number-theory.html")[Fleck 4], #link("https://web.archive.org/web/20260206022606if_/https://cedre.tech/teaching/2024_spring/lecture-notes.pdf#page=64")[Cedre DM5]]
+#see[#link("https://mfleck.cs.illinois.edu/building-blocks/version-1.4/number-theory.html")[Fleck 4], #link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#chapter.5")[Cedre DM5]]
 
 == Divisibility and parity
 
 #definition(title: [Divisibility])[
   For any $a, b in Integers$, #defname[$a$ divides $b$] iff $b$ is a multiple of $a$:
-  $ a | b := (exists k in Integers)(b = k a) $
+  $ a | b := exists k in Integers : b = k a $
 
   We can also think about this as $a | b iff b/a$ is an integer, but this definition is usually more difficult to use in proofs, and requires introducing rational numbers.
 ]
@@ -1080,6 +1080,8 @@ In this section, as in the previous section, we will adopt the convention that $
   ) $
 
   Let $a mod b$ denote the integer $r$ s.t. there exists a unique $q in Integers$ satisfying $a = q b + r$ and $0 <= r < abs(b)$.
+
+  This algorithm can be implemented in $O(log(min(a, b)))$ time and $O(1)$ space.
 ]
 
 #theorem(title: [Bézout's identity])[
@@ -1099,13 +1101,15 @@ In this section, as in the previous section, we will adopt the convention that $
 #definition(title: [Integers mod $k$])[
   The set of all equivalence classes under $equiv pmod(k)$:
   $ [0]_(equiv pmod(k)), [1]_(equiv pmod(k)), ..., [k - 1]_(equiv pmod(k)) $
+
+  This is sometimes denoted $Integers_k$ or $Integers \/ k Integers$. The equivalence classes themselves are usually denoted $[n]$ or $overline(n)$.
 ]
 
 = Sets
 
 == Zermelo set theory
 
-#see[#link("https://web.archive.org/web/20260206022606if_/https://cedre.tech/teaching/2024_spring/lecture-notes.pdf#page=45")[Cedre DM3.2]]
+#see[#link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#page=45")[Cedre DM3.2]]
 
 #definition(title: [First-order theory])[
   A formal language built upon the first-order logic by establishing a universe of discourse, introducing predicate symbols, functional symbols, and/or constant symbols, and then writing down axioms which describe the basic truths.
