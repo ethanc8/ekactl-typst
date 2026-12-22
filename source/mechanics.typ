@@ -32,13 +32,45 @@ $ "% error" = ("observed" - "theoretical") / "theoretical" times 100% $
 
 = Kinematics
 
-$ x(t) = a/2 t^2 + v_0 t + x_0 wide v(t) = v_0 + a t $
+== Constant acceleration
 
-$ v^2 = v_0^2 + 2 a Delta x wide Delta x = (v_0 + v) / 2 times Delta t $
+#see[#link("https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration")[OpenStax [3.4]], #link("https://www.feynmanlectures.caltech.edu/I_08.html")[Feynman [8]] MIT 8.01SC [#link("https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=71")[4], #link("https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=97")[5]]]
 
-= Forces
+$ x &= x_0 + v_0 t + 1/2 a t^2 & wide v &= v_0 + a t \
+ v^2 &= v_0^2 + 2 a Delta x & wide Delta x &= (v_0 + v) / 2 Delta t $
 
-$ F_"net" = m a $
+== Relative velocity
+
+The velocity of $A$ relative to $B$ is the sum of the velocity of $A$ relative to $C$ and the velocity of $C$ relative to $B$:
+
+$ vn(v)_(A, B) = vn(v)_(A, C) + vn(v)_(C, B) $
+
+= Dynamics
+
+== Newton's laws of motion
+
+#see[#link("https://openstax.org/books/university-physics-volume-1/pages/5-introduction")[OpenStax [5]], ]
+
+#definition(title: [Inertial reference frame])[
+	A reference frame in which an object moves at constant velocity unless a force is applied to it.
+]
+
+#axiom(title: [Newton's first law])[
+	Inertial reference frames exist, and the surface of the Earth is approximately inertial.
+]
+
+#axiom(title: [Newton's second law])[
+	In an inertial reference frame,
+	$ vn(F)_"net" = m vn(a), $
+	where $vn(F)_"net"$ is the vector sum of the forces exerted on
+  the object by its interactions with other objects.
+]
+
+#axiom(title: [Newton's third law])[
+	Whenever an object $A$ exerts a force $vn(F)$ on object $B$, object $B$ exerts a force $-vn(F)$ of the same type on object $A$.
+]
+
+= Common forces
 
 $F_T$ represents tension. It always points in the direction on which the rope pulls on the object. It is just the force which the rope applies to the object it's attached to; the main unique thing about it is that the rope can only pull, not push.
 
@@ -48,17 +80,9 @@ $F_N$ represents normal force. It takes the direction and magnitude necessary to
 
 $ f_s <= mu_s F_N $
 
-The static friction takes the direction and magnitude necessary to prevent the object from moving in the component parallel to the surface, until the magnitude reaches $mu_s F_N$. Upon reaching $mu_s F_N$, the static friction is replaced by kinetic friction and the object starts moving:
+The static friction takes the direction and magnitude necessary to prevent the object from moving in the direction parallel to the surface, until the magnitude reaches $mu_s F_N$. Upon reaching $mu_s F_N$, the static friction is replaced by kinetic friction and the object starts moving:
 
 $ f_k = mu_k F_N $
-
-== Centripetal force
-
-The centripetal force is the net force in the centripetal direction of a moving object.
-
-The centripetal force always points towards the center of the circle representing the object's path, and therefore is perpendicular to the velocity. The centripetal acceleration is what causes the object to rotate.
-
-$ F_c = m a_c = m v^2 / r = m r omega^2 wide a_c = v^2 / r $
 
 = Work and Energy
 
@@ -150,7 +174,7 @@ $ vn(r)_"cm" = (sum m_i vn(r)_i) / (sum m_i) $
 The center of mass of a solid object with variable density is
 $ vn(r)_"cm" = (integral vn(r) dif m) / (integral dif m) $
 
-To find the velocity of the center of mass, replace $vn(r)_i$ with $vn(v)_i$ in the above equations.
+To find the velocity or acceleration of the center of mass, replace $vn(r)_i$ with $vn(v)_i$ or $vn(a)_i$ in the above equations.
 
 == Density
 
@@ -169,9 +193,9 @@ $
 
 #definition(title: [Impulse])[
 	#defname[Impulse] is the integral of force over time. By the Impulse-Momentum Theorem, it is also the change in momentum.
-	$ vn(J) = integral vn(F) dif t = Delta p = vn(F)_"net,avg" Delta t $
+	$ vn(J) = integral vn(F) dif t = Delta vn(p) = vn(F)_"net,avg" Delta t $
 	Additionally,
-	$ vn(F)_"net" = (dif p)/(dif t) $
+	$ vn(F)_"net" = (dif vn(p))/(dif t) $
 ]
 
 #theorem(title: [Conservation of momentum])[
@@ -180,11 +204,15 @@ $
 
 = Rotational motion
 
+#see[#link("https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit801sc_f16_coursetextbook.pdf#page=112")[MIT 8.01SC [6]]]
+
 == Rotational kinematics
 
 $vn(theta)$, angle, is the rotational equivalent of position.
 
 $Delta theta$ is called angular displacement.
+
+Below, $R$ is used to represent the radius of the rotation.
 
 $
 	"Angular velocity" = vn(omega) &= dv(vn(theta), t) quad (rad / second) \
@@ -194,13 +222,24 @@ $
 	"Acceleration" = a &= R alpha
 $
 
+At constant velocity, the angular velocity $omega$ is related to the period $T$ and frequency $f$ of rotation as follows:
+
+$ omega = (2 pi)/T = 2 pi f $
+
 === Constant acceleration
 
-$
-	omega_f &= omega_0 + alpha t \
-	Delta theta &= omega_0 t + 1/2 alpha t^2 \
-	omega_f^2 &= omega_0^2 + 2 alpha Delta theta
-$
+Completely analogous to linear kinematics.
+
+$ theta &= theta_0 + omega_0 t + 1/2 alpha t^2 & wide omega &= omega_0 + alpha t \
+omega^2 &= omega_0^2 + 2 alpha Delta theta & wide Delta theta &= (omega_0 + omega) / 2 Delta t $
+
+== Centripetal acceleration and force
+
+The #defname[centripetal force] is the net force in the centripetal direction of a moving object, which causes the #defname[centripetal acceleration] that makes the object rotate.
+
+The centripetal force and acceleration always points towards the center of the circle representing the object's path, and therefore is perpendicular to the velocity.
+
+$ F_c = m a_c = m v^2 / r = m r omega^2 wide a_c = v^2 / r $
 
 == Torque
 
@@ -266,6 +305,20 @@ If $sum F != 0$ and $sum tau = 0$, then the object is linearly accelerating but 
 If $sum F != 0$ and $sum tau != 0$, then the object is in complex motion.
 
 = Gravitation
+
+== Dynamics in constant gravity
+
+#definition(title: [Standard gravity])[
+	The approximate strength of the gravitational field near Earth's surface:
+	$ g approx 9.81 metre/second^2 $
+]
+
+#theorem(title: [Gravitational force])[
+	In a constant gravitational field $g$, the force of gravity on an object of mass $m$ is
+	$ F_g = m g. $
+]
+
+== Newtonian gravity
 
 Using the equations which are similar to electrostatics:
 
