@@ -77,6 +77,9 @@
 
 #let pmod(m) = $quad (mod med #m)$
 
+#let symdiff = sym.triangle
+#let succ = math.op("succ")
+
 #show link: set text(blue)
 
 = Language
@@ -1107,53 +1110,40 @@ In this section, as in the previous section, we will adopt the convention that $
 
 = Sets
 
-== Zermelo set theory
+#see[#link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#page=45")[Cedre DM3.2], #link("https://cs173.tech/resources/notes/ln08.pdf")[Cedre LN08]]
 
-#see[#link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#page=45")[Cedre DM3.2]]
+== What are sets?
 
-#definition(title: [First-order theory])[
-  A formal language built upon the first-order logic by establishing a universe of discourse, introducing predicate symbols, functional symbols, and/or constant symbols, and then writing down axioms which describe the basic truths.
+#definition(title: [Set])[
+  An object of the universe of discourse in the set theory.
 
-  Functional symbols transform terms into other terms.
-]
+  Informally, it is an unordered collection of objects.
 
-#definition(title: [Equality])[
-  $ X = Y :iff X "and" Y "refer to the same object" $
-
-  $=$ is an equivalence relation, so it is reflexive, symmetric, and transitive.
+  $x in y$ denotes $x$ is in the set $y$, or $x$ is an #defname[element] of $y$. $in$ is the only predicate of set theory.
 ]
 
 #definition(title: [Set roster notation])[
   Given finitely many terms $x_0, x_1, ..., x_(n - 1)$, we use ${x_0, x_1, ..., x_(n - 1)}$ to denote the set containing exacty the objects denoted by the given terms.
 
   For any $z$,
-  $ z in {x_0, x_1, ..., x_(n - 1)} :iff (z = x_0) or (z = x_1) or dots.c or (z = x_(n - 1)). $
+  $ z in {x_0, x_1, ..., x_(n - 1)} \
+  :iff (z = x_0) or (z = x_1) or dots.c or (z = x_(n - 1)). $
 ]
 
-#definition(title: [Set builder notation])[
+#definition(title: [Set builder/comprehension notation])[
   We define ${x : phi(x)}$ to denote the set of all objects satisfying the predicate $phi$.
 
   $ z in {x : phi(x)} :iff phi(z). $
+
+  We also define
+  $ {x in X: phi(x)} := {x : x in X and phi(x)}. $
 ]
 
-#definition(title: [Subset])[
-  Given two sets $A$ and $B$, $A$ is a #defname[subset] of $B$, denoted $A subset.eq B$, when every element of $A$ is also an element of $B$.
-
-  $ A subset.eq B :iff forall z(z in A implies z in B). $
-]
-
-#definition(title: [Inductive set])[
-  A set $cal(I)$ is #defname[inductive] if $0 in cal(I)$ and for all $x$, $x in cal(I)$ implies $S(x) in cal(I)$, where $S$ is the successor function.
-]
-
-#axiom(title: [Infinity], number: 0)[
-  There exists an inductive set $A$ such that for all $B$, if $B$ is inductive then $A subset.eq B$.
-
-  $ exists A(A "is inductive" and forall B (B "is inductive" implies A subset.eq B)). $
-
-  This set $A$ is the "smallest" inductive set, and is equivalent to the set of natural numbers $Naturals$.
-
-  Equivalently: $Naturals$ exists.
+#definition[
+  $ (forall x in X)(phi(x)) :&iff forall x (x in X implies phi(x)) \
+  (exists x in X)(phi(x)) :&iff exists x (x in X and phi(x)) \
+  z in {x in X : phi(x)} :&iff z in X and phi(z) \
+  {x in X : phi(x)} :&= {x : x in X and phi(x)} $
 ]
 
 #axiom(title: [Extensionality], number: 1)[
@@ -1164,29 +1154,11 @@ In this section, as in the previous section, we will adopt the convention that $
   Thus, sets are equal iff they have the same elements.
 ]
 
-#lemma[
+#lemma(title: [Double inclusion])[
   For all sets $A$ and $B$, $A = B$ iff $A subset.eq B$ and $B subset.eq A$.
 ]
 
-#definition(title: [Empty set])[
-  A set $A$ is #defname[empty] iff for all $x$, $x in.not A$. 
-
-  We define the empty set, denoted $emptyset$, as
-  $ emptyset := {z : z != z}. $
-
-  The empty set is empty, and it is unique.
-]
-
-#lemma[
-  All sets contain the empty set.
-]
-
-#theorem(title: [Set inclusion is a partial order])[
-  Set inclusion is a partial order, i.e. it satisfies:
-  - *Reflexive:* For all sets $A$, $A subset.eq A$.
-  - *Antisymmetric:* For all sets $A$ and $B$, if $A subset.eq B$ and $B subset.eq A$, then $A = B$.
-  - *Transitive:* For all sets $A$, $B$, and $z$, if $A subset.eq B$ and $B subset.eq z$, then $A subset.eq z$.
-]
+== Composing sets
 
 #axiom(title: [Pairing], number: 2)[
   $ forall A forall B exists z (z = {A, B}). $
@@ -1202,29 +1174,6 @@ In this section, as in the previous section, we will adopt the convention that $
   A in.not A$, then $not p(A)$, therefore $A in A$.
 ]
 
-#axiom(title: [Schema of Separation], number: 3)[
-  For any predicate $phi$ with at most one free variable,
-  $ forall A exists B (B = {z : z in x and phi(z)}). $
-
-  For every set $A$, its subset consisting of the elements of $A$ satisfying $phi$ exists.
-]
-
-#definition(title: [Power set])[
-  Given a set $A$, its powerset is the set of all possible subsets of x:
-
-  $ powerset(A) := {B: B subset.eq A}. $
-]
-
-#axiom(title: [Power], number: 4)[
-  $ forall A exists powerset(A) $
-
-  All sets have powersets.
-]
-
-#lemma[
-  If $A$ is a set, $powerset(A)$ includes $emptyset$ and $A$.
-]
-
 #definition(title: [Union of two sets])[
   Given two sets $A$ and $B$, the #defname[union] is defined as
   $ A union B := {x : x in A or x in B}. $
@@ -1237,15 +1186,33 @@ In this section, as in the previous section, we will adopt the convention that $
   $ union.big A = union.big_(B in A) B := {z : (exists C in A)(z in C)} $
 ]
 
-#axiom(title: [Union], number: 5)[
-  For all sets $A$, $union A$ exists.
+#axiom(title: [Union], number: 3)[
+  For all sets $A$, $union A$ exists and is a set.
 ]
 
-#definition(title: [Intersection of two sets])[
-  Given two sets $A$ and $B$, the #defname[union] is defined as
-  $ A union B := {x : x in A and x in B}. $
+== Decomposing sets
 
-  This set contains exactly the items shared by $A$ and $B$.
+#definition(title: [Subset])[
+  Given two sets $A$ and $B$, $A$ is a #defname[subset] of $B$, denoted $A subset.eq B$, when every element of $A$ is also an element of $B$.
+
+  $ A subset.eq B :iff forall z(z in A implies z in B). $
+]
+
+#lemma[
+  Set union is commutative and associative.
+]
+
+#theorem(title: [Set inclusion is a partial order])[
+  Set inclusion is a partial order, i.e. it satisfies:
+  - *Reflexive:* For all sets $A$, $A subset.eq A$.
+  - *Antisymmetric:* For all sets $A$ and $B$, if $A subset.eq B$ and $B subset.eq A$, then $A = B$.
+  - *Transitive:* For all sets $A$, $B$, and $z$, if $A subset.eq B$ and $B subset.eq z$, then $A subset.eq z$.
+]
+
+
+#definition(title: [Intersection of two sets])[
+  Given two sets $A$ and $B$, the #defname[union] is the set of items in both $A$ and $B$:
+  $ A union B := {x : x in A and x in B}. $
 ]
 
 #definition(title: [Intersection over a set])[
@@ -1254,38 +1221,107 @@ In this section, as in the previous section, we will adopt the convention that $
 ]
 
 #definition(title: [Difference between two sets])[
-  Given two sets $A$ and $B$, the #defname[difference] between $A$ and $B$ is defined as
+  Given two sets $A$ and $B$, the #defname[difference] between $A$ and $B$ is the set of items in $A$ but not in $B$:
   $ A - B = A setminus B := {x : x in A and x in.not B}. $
+]
+
+#definition(title: [Symmetric difference between two sets])[
+  Given two sets $A$ and $B$, the #defname[symmetric difference] between $A$ and $B$ is the set of items in $A$ or $B$ but not both:
+  $ A symdiff B :&= {z : z in A xor z in B} \
+  &= (x union y) - (x inter y) \
+  &= (x - y) union (y - x). $
 ]
 
 #theorem[
   - For all sets $A$ and $B$, $A union B$ exists.
   - For all sets $A$ and $B$, $A inter B$ exists.
   - For all sets $A$ and $B$, $A - B$ exists.
+  - For all sets $A$ and $B$, $A symdiff B$ exists.
 ]
+
+#axiom(title: [Schema of Separation], number: 4)[
+  For any wff $phi$ with at most one free variable,
+  $ forall A exists B (B = {z in x : phi(z)}). $
+
+  For every set $A$, its subset consisting of the elements of $A$ satisfying $phi$ exists.
+]
+
+#definition(title: [Empty set])[
+  A set $A$ is #defname[empty] iff for all $x$, $x in.not A$. 
+
+  We define the empty set, denoted $emptyset$, as
+  $ emptyset := {z : z != z}. $
+
+  The empty set has no elements, and it is unique.
+]
+
+#lemma[
+  All sets contain the empty set.
+]
+
+== Power set
+
+#definition(title: [Power set])[
+  Given a set $A$, its powerset is the set of all possible subsets of x:
+
+  $ powerset(A) := {B: B subset.eq A}. $
+]
+
+#axiom(title: [Power], number: 5)[
+  $ forall A exists powerset(A) $
+
+  All sets have powersets.
+]
+
+#lemma[
+  If $A$ is a set, $powerset(A)$ includes $emptyset$ and $A$.
+]
+
+== Axiom of regularity
+
+#see[#link("https://cs173.tech/resources/notes/ln09.pdf")[Cedre [LN09]]]
 
 #axiom(title: [Regularity], number: 6)[
   $ forall A (A != emptyset implies exists B (B in A and B inter A = emptyset)). $
 
-  For all nonempty sets $A$, there exists $B in A$ s.t. $B inter A$ is empty.
+  For all nonempty sets $A$, there exists an "$in$-minimal element" $B in A$ s.t. $B inter A$ is empty, or equivalently $B$ does not contain any elements of $A$.
 ]
 
 #theorem[
+  All sets do not include themselves:
   $ forall A (A in.not A). $
-  All sets do not include themselves.
+]
+
+#theorem[
+  Two sets cannot contain each other:
+  $ forall A forall B(A in.not B or B in.not A). $
 ]
 
 #theorem(title: [The universe does not exist])[
   There does not exist a "set of all sets", i.e.
   - There does not exist a set $U$ s.t. for all sets $A$, $A in U$.
-  - $U := {A : A "is a set"}$ does not exist.
+  - $U := {A : A "is a set"}$ is not a set.
 ]
 
-#definition[
-  $ (forall x in X)(phi(x)) :&iff forall x (x in X implies phi(x)) \
-  (exists x in X)(phi(x)) :&iff exists x (x in X and phi(x)) \
-  z in {x in X : phi(x)} :&iff z in X and phi(z) \
-  {x in X : phi(x)} :&= {x : x in X and phi(x)} $
+== Construction of the naturals
+
+#definition(title: [Zero, successor])[
+  $ 0 :&= emptyset \
+  succ(x) :&= x union {x}. $
+]
+
+#definition(title: [Inductive set])[
+  A set $I$ is #defname[inductive] iff $emptyset in I$ and for all $x in I$, $x union {x} in I$.
+]
+
+#axiom(title: [Infinity], number: 0)[
+  There exists an inductive set $A$ such that for all $B$, if $B$ is inductive then $A subset.eq B$.
+
+  $ exists A(A "is inductive" and forall B (B "is inductive" implies A subset.eq B)). $
+
+  This set $A$ is the "smallest" inductive set, and is equivalent to the set of natural numbers $Naturals$.
+
+  Equivalently: $Naturals$ exists and is a set.
 ]
 
 == Cartesian product
