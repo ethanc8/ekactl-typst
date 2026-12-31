@@ -78,9 +78,11 @@ $F_N$ represents normal force. It takes the direction and magnitude necessary to
 
 == Friction
 
+#see[#link("https://openstax.org/books/university-physics-volume-1/pages/6-2-friction")[OpenStax [6.2]]]
+
 $ f_s <= mu_s F_N $
 
-The static friction takes the direction and magnitude necessary to prevent the object from moving in the direction parallel to the surface, until the magnitude reaches $mu_s F_N$. Upon reaching $mu_s F_N$, the static friction is replaced by kinetic friction and the object starts moving:
+The static friction takes the direction and magnitude necessary to prevent the object from moving in the direction parallel to the surface, until the magnitude reaches $mu_s F_N$. Upon surpassing $mu_s F_N$, the static friction is replaced by kinetic friction and the object starts moving:
 
 $ f_k = mu_k F_N $
 

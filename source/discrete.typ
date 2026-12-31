@@ -985,7 +985,7 @@ In this section, as in the previous section, we will adopt the convention that $
 
 = Number theory
 
-#see[#link("https://mfleck.cs.illinois.edu/building-blocks/version-1.4/number-theory.html")[Fleck 4], #link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#chapter.5")[Cedre DM5]]
+#see[#link("https://mfleck.cs.illinois.edu/building-blocks/version-1.4/number-theory.html")[Fleck 4], #link("https://cedre.tech/teaching/2024/spring/cse20110/lecture_notes.pdf#chapter.5")[Cedre DM5], #link("https://cedre.tech/teaching/2026/spring/cs173/resources/notes/cl09.pdf")[Cedre CL09]]
 
 == Divisibility and parity
 
@@ -1000,7 +1000,14 @@ In this section, as in the previous section, we will adopt the convention that $
   Let $a, b in Integers$ with $b != 0$. Then, $a | b$ implies $abs(a) <= abs(b)$.
 ]
 
-#theorem(title: [Divisibility is a partial order])[
+#theorem(title: [Divisibility is a partial order on $Naturals$])[
+  The divisibility relation on $Naturals$ has the following properties:
+  - *Reflexive:* For all $a in Naturals$, $a | a$.
+  - *Antisymmetric:* For all $a, b in Naturals$, if $a | b$ and $b | a$, then $a = b$.
+  - *Transitive:* For all $a, b, c in Naturals$, if $a | b$ and $b | c$, then $a | c$.
+]
+
+#theorem(title: [Divisibility is almost a partial order on $Integers$])[
   The divisibility relation on $Naturals$ has the following properties:
   - *Reflexive:* For all $a in Naturals$, $a | a$.
   - *Antisymmetric:* For all $a, b in Naturals$, if $a | b$ and $b | a$, then $a = b$.
@@ -1374,7 +1381,7 @@ In this section, as in the previous section, we will adopt the convention that $
 
   $R$ is #defname[symmetric] iff $a R b iff b R a$.
 
-  $R$ is #defname[antisymmetric] iff $a R b and b R a implies a = b$.
+  $R$ is #defname[antisymmetric] iff $a R b and b R a implies a = b$, or equivalently $a != b$ and $a R b$ implies $not(b R a)$.
 
   $R$ is #defname[transitive] iff $a R b, b R c implies a R c$.
 ]
